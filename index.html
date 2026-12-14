@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ритм — планировщик задач</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap flex">
+<strong><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#315ff6"/><path d="M7 18l7 7L28 10M22 24l6-6" stroke="white" stroke-width="3.6"/></svg>Ритм</strong>
+<nav><button id="home" class="selected"><i data-icon="list"></i>Задачи</button><button id="stats"><i data-icon="chart"></i>Статистика</button></nav>
+<button id="bell" aria-label="Уведомления"><i data-icon="bell"></i></button>
+</div></header>
+<main class="wrap">
+<div class="flex heading"><div><h1>Мои задачи</h1><div id="today"></div></div>
+<button class="primary" id="add"><i data-icon="plus"></i>Новая задача</button></div>
+<div id="demo" hidden>Демоданные <button id="clear">Убрать примеры</button></div>
+<div class="layout">
+<section class="panel tasks">
+<div class="flex filters"><div id="tabs"><button>Все</button><button>Активные</button><button>Готовые</button><button>Просрочено</button></div>
+<button id="find" aria-label="Поиск"><i data-icon="search"></i></button></div>
+<input type="search" id="query" placeholder="Поиск по задачам" hidden>
+<div id="rows"></div>
+<button id="quick"><i data-icon="plus"></i>Добавить задачу</button>
+</section>
+<aside>
+<section class="progress flex"><svg id="waves" viewBox="0 0 400 180" preserveAspectRatio="none" aria-hidden="true"></svg>
+<div><h2>Общий прогресс</h2><div id="ratio"></div><small>задач выполнено</small></div>
+<div id="ring"><b></b></div></section>
+<section class="panel activity">
+<div class="flex"><h2>Активность</h2><button id="detail" aria-label="Подробнее"><i data-icon="arrow"></i></button></div>
+<p>Выполнено за последние 7 дней</p>
+<div id="week" class="chart"></div>
+<div class="flex summary"><span>Активных дней</span><b id="days"></b></div>
+</section>
+</aside>
+</div>
+<footer class="flex"><span id="storage"></span></footer>
+</main>
+<dialog id="editor"><form>
+<div class="flex"><h2 id="caption"></h2><button type="button" class="close" aria-label="Закрыть"><i data-icon="close"></i></button></div>
+<label>Название<input id="title" placeholder="Что нужно сделать?" maxlength="240" required pattern=".*\S.*" autofocus></label>
+<label>Категория<select id="category"><option>Личное</option><option>Работа</option><option>Учёба</option><option>Здоровье</option></select></label>
+<label>Срок выполнения<input type="datetime-local" id="due"></label>
+<label>Напомнить<select id="remind"><option value="">Не напоминать</option><option value="0">В момент срока</option><option value="15">За 15 минут</option><option value="60">За час</option><option value="1440">За сутки</option></select></label>
+<p>Напоминания работают при открытой вкладке. Системные уведомления можно включить через колокольчик.</p>
+<button class="primary">Сохранить</button>
+</form></dialog>
+<dialog id="info"><div class="flex"><h2 id="infoTitle"></h2><button class="close" aria-label="Закрыть"><i data-icon="close"></i></button></div><div id="content"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
